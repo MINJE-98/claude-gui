@@ -168,9 +168,26 @@ export interface ApiResponse<T> {
   error?: string
 }
 
+// Claude Code CLI stream-json 이벤트 타입
 export interface StreamChunk {
-  type: 'text' | 'tool_use' | 'tool_result' | 'done' | 'error'
-  content: string
+  type: 'system' | 'text' | 'tool_use' | 'tool_result' | 'done' | 'error' | 'stream_end'
+  content?: string
+  subtype?: string
+  sessionId?: string
   toolName?: string
   toolInput?: string
+  toolUseId?: string
+  isError?: boolean
+  // done 이벤트 전용
+  costUsd?: number
+  durationMs?: number
+  numTurns?: number
+  toolUsages?: ToolUsage[]
+}
+
+// --- 인증 상태 ---
+export interface AuthStatus {
+  authenticated: boolean
+  message: string
+  method: 'oauth' | 'api-key' | 'unknown' | 'none'
 }

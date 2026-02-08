@@ -130,6 +130,7 @@ interface ChatStore {
 
   addMessage: (agentId: string, message: ChatMessage) => void
   updateLastMessage: (agentId: string, content: string) => void
+  updateLastMessageMeta: (agentId: string, updates: Partial<ChatMessage>) => void
   setActiveChat: (agentId: string | null) => void
   clearMessages: (agentId: string) => void
 }
@@ -152,6 +153,17 @@ export const useChatStore = create<ChatStore>((set) => ({
       if (messages.length === 0) return s
       const updated = [...messages]
       updated[updated.length - 1] = { ...updated[updated.length - 1], content }
+      return {
+        messagesByAgent: { ...s.messagesByAgent, [agentId]: updated },
+      }
+    }),
+
+  updateLastMessageMeta: (agentId, updates) =>
+    set((s) => {
+      const messages = s.messagesByAgent[agentId] || []
+      if (messages.length === 0) return s
+      const updated = [...messages]
+      updated[updated.length - 1] = { ...updated[updated.length - 1], ...updates }
       return {
         messagesByAgent: { ...s.messagesByAgent, [agentId]: updated },
       }
